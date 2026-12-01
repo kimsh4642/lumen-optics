@@ -1,0 +1,48 @@
+.page { min-height: 100vh; }
+
+.hero {
+  text-align: center;
+  padding: 110px 20px 90px;
+  background: radial-gradient(circle at center, #1e3a8a 0%, #0b1120 70%);
+  border-bottom: 1px solid #22d3ee55;
+}
+.eyebrow { letter-spacing: 6px; color: #22d3ee; font-size: 14px; }
+.hero h1 {
+  font-size: 64px; margin: 10px 0;
+  background: linear-gradient(90deg, #67e8f9, #a78bfa);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.tagline { font-size: 20px; color: #cbd5e1; }
+.cta {
+  display: inline-block; margin-top: 28px; padding: 12px 32px;
+  border-radius: 999px; border: 1px solid #22d3ee; color: #22d3ee;
+  text-decoration: none; transition: 0.2s;
+}
+.cta:hover { background: #22d3ee; color: #0b1120; box-shadow: 0 0 20px #22d3ee; }
+
+.section { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
+.section h2 { text-align: center; font-size: 32px; color: #e0f2fe; margin-bottom: 32px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.card {
+  background: #111827; border: 1px solid #22d3ee44; border-radius: 16px;
+  padding: 28px 20px; text-align: center; transition: 0.2s;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 0 24px #22d3ee55; }
+.icon { font-size: 44px; }
+.card h3 { color: #67e8f9; margin: 12px 0 8px; }
+.card p { color: #94a3b8; font-size: 14px; line-height: 1.6; }
+.price { display: block; margin-top: 12px; color: #a78bfa; font-weight: bold; }
+
+.stocks { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.stock {
+  min-width: 220px; background: #111827; border: 1px solid #a78bfa66;
+  border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 6px; text-align: center;
+}
+.symbol { color: #94a3b8; letter-spacing: 3px; }
+.now { font-size: 30px; font-weight: bold; color: #f8fafc; }
+.up { color: #34d399; }
+.down { color: #f87171; }
+.error { text-align: center; color: #f87171; }
+
+footer { text-align: center; padding: 30px; color: #64748b; border-top: 1px solid #1e293b; font-size: 14px; }
