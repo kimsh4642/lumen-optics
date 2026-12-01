@@ -2,20 +2,58 @@ import { useEffect, useState } from 'react'
 import './App.css'
 
 type Quote = { symbol: string; c: number; d: number; dp: number }
+type Product = {
+  name: string
+  icon: string
+  desc: string
+  price: string
+  detail: string
+  features: string[]
+}
 
 const API_KEY = import.meta.env.VITE_FINNHUB_API_KEY as string | undefined
 const SYMBOLS = ['AAPL', 'MSFT']
 
-const products = [
-  { name: 'Lumen Vision', desc: '실시간 번역 자막이 렌즈에 떠오르는 AI 안경', price: '₩590,000' },
-  { name: 'Lumen Lite', desc: '음성 비서가 내장된 가벼운 데일리 스마트 글라스', price: '₩390,000' },
-  { name: 'Lumen Sun', desc: '빛에 따라 자동 조절되는 렌즈 + AR 길 안내 선글라스', price: '₩450,000' },
-  { name: 'Lumen Fit', desc: 'AI 얼굴형 분석으로 나에게 꼭 맞춘 맞춤 프레임', price: '₩290,000' },
+const products: Product[] = [
+  {
+    name: 'Lumen Ticker',
+    icon: '📈',
+    desc: '렌즈 위로 실시간 주가가 흐르는 AI 안경',
+    price: '₩590,000',
+    detail: '관심 종목을 등록하면 렌즈 가장자리에 실시간 시세가 전광판처럼 흘러갑니다. 출퇴근길에도 휴대폰을 꺼내지 않고 시장 흐름을 확인할 수 있어요.',
+    features: ['관심 종목 최대 20개 등록', '상승은 초록, 하락은 빨강으로 표시', '장 시작·마감 알림'],
+  },
+  {
+    name: 'Lumen Brief',
+    icon: '📰',
+    desc: '기업 로고를 바라보면 AI가 뉴스를 요약',
+    price: '₩490,000',
+    detail: '간판이나 제품 로고를 바라보면 AI가 기업을 인식해 오늘의 주요 뉴스와 주가 변동을 3줄로 요약해 음성으로 알려줍니다.',
+    features: ['로고·간판 자동 인식', '뉴스 3줄 요약 음성 안내', '관련 종목 시세 함께 표시'],
+  },
+  {
+    name: 'Lumen Alert',
+    icon: '🔔',
+    desc: '목표가에 도달하면 불빛으로 알려주는 안경',
+    price: '₩390,000',
+    detail: '설정한 목표가나 손절가에 도달하면 안경테의 LED 불빛과 미세한 진동으로 조용히 알려줍니다. 회의 중에도 놓치지 않아요.',
+    features: ['목표가·손절가 설정', 'LED + 진동 알림', '스마트폰 앱 연동'],
+  },
+  {
+    name: 'Lumen Chart',
+    icon: '📊',
+    desc: '"애플 차트 보여줘" 한마디면 눈앞에 AR 차트',
+    price: '₩690,000',
+    detail: '음성으로 종목 이름을 말하면 눈앞 허공에 AR 차트가 펼쳐집니다. 손짓으로 기간을 바꾸고 확대할 수 있어요.',
+    features: ['음성 명령 지원', '일·주·월 차트 전환', '손 제스처로 확대·축소'],
+  },
 ]
 
 function App() {
   const [quotes, setQuotes] = useState<Quote[]>([])
   const [error, setError] = useState('')
+  const [showCollection, setShowCollection] = useState(false)
+  const [selected, setSelected] = useState<Product | null>(null)
 
   useEffect(() => {
     if (!API_KEY) {
@@ -34,28 +72,39 @@ function App() {
       .catch((e: Error) => setError(`시세를 불러오지 못했습니다 (${e.message})`))
   }, [])
 
+  useEffect(() => {
+    if (showCollection) {
+      document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })
+    }
+  }, [showCollection])
+
   return (
     <div className="page">
       <header className="hero">
-        <p className="eyebrow">AI SMART EYEWEAR</p>
+        <p className="eyebrow">AI SMART EYEWEAR FOR INVESTORS</p>
         <h1>LUMEN Optics</h1>
-        <p className="tagline">보는 순간, AI가 함께 봅니다</p>
-        <a className="cta" href="#products">컬렉션 보기</a>
+        <p className="tagline">시장을 보는 눈, AI 안경으로 완성하다</p>
+        <button className="cta" onClick={() => setShowCollection((v) => !v)}>
+          {showCollection ? '컬렉션 접기' : '컬렉션 보기'}
+        </button>
       </header>
 
-      <section id="products" className="section">
-        <h2>Signature Collection</h2>
-        <div className="grid">
-          {products.map((p) => (
-            <article className="card" key={p.name}>
-              <div className="icon">👓</div>
-              <h3>{p.name}</h3>
-              <p>{p.desc}</p>
-              <span className="price">{p.price}</span>
-            </article>
-          ))}
-        </div>
-      </section>
+      {showCollection && (
+        <section id="products" className="section fade-in">
+          <h2>Signature Collection</h2>
+          <div className="grid">
+            {products.map((p) => (
+              <article className="card" key={p.name} onClick={() => setSelected(p)}>
+                <div className="icon">{p.icon}</div>
+                <h3>{p.name}</h3>
+                <p>{p.desc}</p>
+                <span className="price">{p.price}</span>
+                <span className="more">자세히 보기 →</span>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="section">
         <h2>Market Today</h2>
@@ -76,7 +125,24 @@ function App() {
         </div>
       </section>
 
-      <footer>© 2026 LUMEN Optics · 대전광역시 · AI가 고르는 나만의 안경</footer>
+      {selected && (
+        <div className="overlay" onClick={() => setSelected(null)}>
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <button className="close" onClick={() => setSelected(null)}>✕</button>
+            <div className="icon">{selected.icon}</div>
+            <h3>{selected.name}</h3>
+            <p className="modal-desc">{selected.detail}</p>
+            <ul>
+              {selected.features.map((f) => (
+                <li key={f}>✔ {f}</li>
+              ))}
+            </ul>
+            <span className="price">{selected.price}</span>
+          </div>
+        </div>
+      )}
+
+      <footer>© 2026 LUMEN Optics · 투자자를 위한 AI 안경 · 본 상품은 수업용 가상 상품입니다</footer>
     </div>
   )
 }
